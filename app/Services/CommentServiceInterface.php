@@ -2,8 +2,21 @@
 
 namespace App\Services;
 
+/**
+ * Interface CommentServiceInterface
+ * @package App\Services
+ */
 interface CommentServiceInterface
 {
-    public function handleCommentCreation(array $data);
-    public function handleCommentDeletion($id);
+    /**
+     * @param array $data
+     * @return bool
+     */
+    public function handleCommentCreation(array $data): bool;
+
+    /**
+     * @param int|string $id
+     * @return bool
+     */
+    public function handleCommentDeletion($id): bool;
 }

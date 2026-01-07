@@ -3,18 +3,30 @@
 namespace App\Services;
 
 use App\Repositories\CommentRepositoryInterface;
-use Illuminate\Support\Facades\Gate;
 
 class CommentService implements CommentServiceInterface
 {
+    /**
+     * @var CommentRepositoryInterface
+     */
     protected $repo;
 
+    /**
+     * CommentService constructor.
+     * * @param CommentRepositoryInterface $repo
+     */
     public function __construct(CommentRepositoryInterface $repo)
     {
         $this->repo = $repo;
     }
 
-    public function handleCommentCreation(array $data)
+    /**
+     * Prepare data and handle comment creation.
+     *
+     * @param array $data
+     * @return bool
+     */
+    public function handleCommentCreation(array $data): bool
     {
         $data['user_id'] = auth()->id();
         $data['comment_text'] = $data['content'];
@@ -22,7 +34,13 @@ class CommentService implements CommentServiceInterface
         return $this->repo->store($data);
     }
 
-    public function handleCommentDeletion($id)
+    /**
+     * Handle comment deletion logic.
+     *
+     * @param int|string $id
+     * @return bool
+     */
+    public function handleCommentDeletion($id): bool
     {
         return $this->repo->delete($id);
     }

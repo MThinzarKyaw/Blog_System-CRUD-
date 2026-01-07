@@ -13,7 +13,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ url('/login') }}" method="POST">
+                    <form action="{{ route('login') }}" method="POST">
                         @csrf
                         <div class="mb-3">
                             <label class="form-label small fw-bold">Email Address</label>
@@ -39,7 +39,7 @@
                     </form>
 
                     <div class="text-center mt-4">
-                        <p class="small mb-0">Don't have an account? <a href="{{ url('/register') }}"
+                        <p class="small mb-0">Don't have an account? <a href="{{ route('register') }}"
                                 class="text-decoration-none fw-bold">Register</a></p>
                     </div>
                 </div>

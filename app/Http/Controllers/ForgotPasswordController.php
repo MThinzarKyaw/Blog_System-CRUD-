@@ -4,18 +4,32 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ResetPasswordRequest;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\{Password, Hash, Auth};
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class ForgotPasswordController extends Controller
 {
-    public function showLinkRequestForm()
+    /**
+     * Display the form to request a password reset link.
+     *
+     * @return View
+     */
+    public function showLinkRequestForm(): View
     {
         return view('auth.passwords.email');
     }
 
-    public function sendResetLinkEmail(Request $request)
+    /**
+     * Send a reset link to the given user's email.
+     *
+     * @param Request $request
+     * @return RedirectResponse
+     */
+    public function sendResetLinkEmail(Request $request): RedirectResponse
     {
         $status = Password::sendResetLink($request->only('email'));
 
@@ -24,12 +38,25 @@ class ForgotPasswordController extends Controller
             : back()->withErrors(['email' => __($status)]);
     }
 
-    public function showResetForm(Request $request, $token = null)
+    /**
+     * Display the password reset view for the given token.
+     *
+     * @param Request $request
+     * @param string|null $token
+     * @return View
+     */
+    public function showResetForm(Request $request, $token = null): View
     {
         return view('auth.passwords.reset')->with(['token' => $token, 'email' => $request->email]);
     }
 
-    public function reset(ResetPasswordRequest $request)
+    /**
+     * Reset the given user's password.
+     *
+     * @param ResetPasswordRequest $request
+     * @return RedirectResponse
+     */
+    public function reset(ResetPasswordRequest $request): RedirectResponse
     {
         $status = Password::reset(
             $request->validated(),

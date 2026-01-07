@@ -8,33 +8,13 @@
     <title>My Blog System</title>
 
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
-
-    <style>
-        body {
-            background-color: #f0f2f5;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .card {
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .navbar {
-            backdrop-filter: blur(10px);
-            background-color: rgba(13, 110, 253, 0.9) !important;
-        }
-
-        .nav-link {
-            font-weight: 500;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4 sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ url('/dashboard') }}">
+            <a class="navbar-brand fw-bold" href="{{ route('dashboard') }}">
                 <i class="bi bi-journal-text"></i> MY BLOG
             </a>
 
@@ -51,7 +31,7 @@
                             </span>
                         </li>
                         <li class="nav-item">
-                            <form action="{{ url('/logout') }}" method="POST" class="d-inline">
+                            <form action="{{ route('logout') }}" method="POST" class="d-inline">
                                 @csrf
                                 <button type="submit"
                                     class="btn btn-light btn-sm fw-bold rounded-pill px-3">Logout</button>
@@ -59,12 +39,12 @@
                         </li>
                     @else
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->is('login') ? 'active' : '' }}"
-                                href="{{ url('/login') }}">Login</a>
+                            <a class="nav-link {{ request()->routeIs('login') ? 'active' : '' }}"
+                                href="{{ route('login') }}">Login</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->is('register') ? 'active' : '' }}"
-                                href="{{ url('/register') }}">Register</a>
+                            <a class="nav-link {{ request()->routeIs('register') ? 'active' : '' }}"
+                                href="{{ route('register') }}">Register</a>
                         </li>
                     @endauth
                 </ul>

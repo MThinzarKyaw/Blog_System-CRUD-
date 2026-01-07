@@ -18,23 +18,8 @@ class AppServiceProvider extends ServiceProvider
         );
 
         $this->app->bind(
-            \App\Repositories\PostRepositoryInterface::class,
-            \App\Repositories\PostRepository::class
-        );
-
-        $this->app->bind(
             \App\Services\CommentServiceInterface::class,
             \App\Services\CommentService::class
-        );
-
-        $this->app->bind(
-            \App\Repositories\CommentRepositoryInterface::class,
-            \App\Repositories\CommentRepository::class
-        );
-
-        $this->app->bind(
-            \App\Repositories\UserRepositoryInterface::class,
-            \App\Repositories\UserRepository::class
         );
 
         $this->app->bind(

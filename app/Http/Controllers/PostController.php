@@ -3,53 +3,89 @@
 namespace App\Http\Controllers;
 
 use App\Services\PostServiceInterface;
-use App\Repositories\PostRepositoryInterface;
 use App\Http\Requests\StorePostRequest;
-use Illuminate\Http\Request;
+use App\Models\Post;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class PostController extends Controller
 {
+    /**
+     * @var PostServiceInterface
+     */
     protected $postService;
-    protected $postRepo;
 
-    public function __construct(PostServiceInterface $postService, PostRepositoryInterface $postRepo)
+    /**
+     * PostController constructor.
+     *
+     * @param PostServiceInterface $postService
+     */
+    public function __construct(PostServiceInterface $postService)
     {
         $this->postService = $postService;
-        $this->postRepo = $postRepo;
     }
 
-    public function index()
+    /**
+     * Display a listing of posts on the dashboard.
+     *
+     * @return View
+     */
+    public function index(): View
     {
-        $posts = $this->postRepo->getAllWithRelations();
+        $posts = $this->postService->getAllPosts();
+
         return view('dashboard', compact('posts'));
     }
 
-    public function store(StorePostRequest $request)
+    /**
+     * Store a newly created post in storage.
+     *
+     * @param StorePostRequest $request
+     * @return RedirectResponse
+     */
+    public function store(StorePostRequest $request): RedirectResponse
     {
-        $this->postService->handlePostCreation($request->validated());
+        $this->postService->handlePostCreation($request->all());
+
         return back()->with('success', 'Post Created Successfully!');
     }
 
-    public function edit($id)
+    /**
+     * Show the form for editing the specified post.
+     *
+     * @param Post $post
+     * @return View
+     */
+    public function edit(Post $post): View
     {
-        $post = $this->postRepo->findPostById($id);
-
         $this->authorize('update', $post);
 
         return view('posts.edit', compact('post'));
     }
 
-    public function update(StorePostRequest $request, $id)
+    /**
+     * Update the specified post in storage.
+     *
+     * @param StorePostRequest $request
+     * @param Post $post
+     * @return RedirectResponse
+     */
+    public function update(StorePostRequest $request, Post $post): RedirectResponse
     {
-        $post = $this->postRepo->findPostById($id);
-
         $this->authorize('update', $post);
 
-        $this->postService->handlePostUpdate($id, $request->validated());
+        $this->postService->handlePostUpdate($post->id, $request->all());
+
         return redirect()->route('dashboard')->with('success', 'Post Updated Successfully!');
     }
 
-    public function destroy($id)
+    /**
+     * Remove the specified post from storage.
+     *
+     * @param int|string $id
+     * @return RedirectResponse
+     */
+    public function destroy($id): RedirectResponse
     {
         $post = $this->postService->getPostById($id);
 

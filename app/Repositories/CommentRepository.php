@@ -7,7 +7,13 @@ use Illuminate\Support\Facades\DB;
 
 class CommentRepository implements CommentRepositoryInterface
 {
-    public function store(array $data)
+    /**
+     * Store comment using Raw SQL Insert.
+     *
+     * @param array $data
+     * return bool
+     */
+    public function store(array $data): bool
     {
         // Raw SQL Insert
         return DB::insert("INSERT INTO comments (post_id, user_id, comment_text, created_at, updated_at)
@@ -20,7 +26,13 @@ class CommentRepository implements CommentRepositoryInterface
         ]);
     }
 
-    public function delete($id)
+    /**
+     * Delete comment using Raw SQL Delete.
+     *
+     * @param int|string $id
+     * return bool
+     */
+    public function delete($id): bool
     {
         // Raw SQL Delete
         return DB::delete("DELETE FROM comments WHERE id = ?", [$id]);
